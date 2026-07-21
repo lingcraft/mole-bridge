@@ -40,12 +40,12 @@ package
         
         public function call(param1:String, ... rest) : *
         {
-            var _loc3_:Object = this.getClass();
-            if(Boolean(_loc3_) && Boolean(_loc3_[param1]) && typeof _loc3_[param1] === "function")
+            var cls:Object = this.getClass();
+            if(Boolean(cls) && Boolean(cls[param1]) && typeof cls[param1] === "function")
             {
                 try
                 {
-                    return _loc3_[param1].apply(_loc3_,rest);
+                    return cls[param1].apply(cls,rest);
                 }
                 catch(e:Error)
                 {
@@ -56,12 +56,12 @@ package
         
         public function getVariable(param1:String) : *
         {
-            var _loc2_:Object = this.getClass();
-            if(_loc2_)
+            var cls:Object = this.getClass();
+            if(cls)
             {
                 try
                 {
-                    return _loc2_[param1];
+                    return cls[param1];
                 }
                 catch(e:Error)
                 {
@@ -72,12 +72,12 @@ package
         
         public function setVariable(param1:String, param2:*) : void
         {
-            var _loc3_:Object = this.getClass();
-            if(_loc3_)
+            var cls:Object = this.getClass();
+            if(cls)
             {
                 try
                 {
-                    _loc3_[param1] = param2;
+                    cls[param1] = param2;
                 }
                 catch(e:Error)
                 {

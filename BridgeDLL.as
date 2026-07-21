@@ -13,32 +13,32 @@ package
     import reflect.com.common.Alert.Alert;
     import reflect.com.common.data.goodsInfo.GoodsInfo;
     import reflect.com.mole.app.map.MapManager;
-    
+
     public class BridgeDLL extends Sprite
     {
-        
+
         private static const HOST:String = "127.0.0.1";
-        
+
         private static var PORT:int = 10001;
-        
+
         private static const RECONNECT_MS:int = 1500;
-        
+
         private static const SEND_PREFIX:String = "S ==>";
-        
+
         private static const RECV_PREFIX:String = "R <==";
-        
+
         private static var sock:Socket = null;
-        
+
         private static var recvBuf:String = "";
-        
+
         private static var reconnectTimer:Timer = null;
-        
+
         private static var zeroSpaceNum:int = 0;
-        
+
         private static var _injectBase:String = null;
-        
+
         private static var _discoverDone:Boolean = false;
-        
+
         public function BridgeDLL()
         {
             super();
@@ -48,7 +48,7 @@ package
                 if (!_discoverDone) { _discoverDone = true; discoverPort(); }
             }
         }
-        
+
         // 若 loaderInfo.url 已就绪立即发现端口；否则延迟到 loaderInfo 就绪。
         // 注意：文档类构造函数在 LoaderInfo 的 INIT 阶段执行，此时 INIT 可能已派发过收不到，
         // 故监听 COMPLETE（一定在构造后派发）并加 Timer(0) 兜底，避免事件错过导致永不发现。
@@ -65,7 +65,7 @@ package
             t.addEventListener(TimerEvent.TIMER, onLoaderInfoReady);
             t.start();
         }
-        
+
         // loaderInfo 就绪后再做端口发现（此时 url 一定已填充）
         private function onLoaderInfoReady(e:Event):void
         {
@@ -94,8 +94,6 @@ package
         // 命令桥端口发现（多客户端隔离）：
         // 从 loaderInfo.url 解析注入服务器基址，GET /cmd-port 取真实端口。
         // loaderInfo.url 始终指向从本注入服务加载的 Client.swf，故基址一定为本实例注入服务器。
-        // （早期曾用 ?port= 查询串传端口，但游戏加载 mod 时会剥离查询串，该路径永不命中，
-        //   故统一改为 HTTP 发现。）
         private function discoverPort():void
         {
             var url:String = null;
@@ -134,7 +132,6 @@ package
             } catch (e:Error) { }
         }
 
-        
         private static function startSocket() : Boolean
         {
             sock = new Socket();
@@ -146,7 +143,7 @@ package
             doConnect();
             return true;
         }
-        
+
         private static function doConnect() : void
         {
             try
@@ -161,7 +158,7 @@ package
                 scheduleReconnect();
             }
         }
-        
+
         private static function scheduleReconnect() : void
         {
             if(reconnectTimer != null && reconnectTimer.running)
@@ -175,30 +172,30 @@ package
             });
             reconnectTimer.start();
         }
-        
+
         private static function onConnect(e:Event) : void
         {
             recvBuf = "";
             response("ready");
         }
-        
+
         private static function onClose(e:Event) : void
         {
             scheduleReconnect();
         }
-        
+
         private static function onIoError(e:IOErrorEvent) : void
         {
             remoteLog("socket IOERR port=" + PORT + " " + e.text);
             scheduleReconnect();
         }
-        
+
         private static function onSecurityError(e:SecurityErrorEvent) : void
         {
             remoteLog("socket SECERR port=" + PORT + " " + e.text);
             scheduleReconnect();
         }
-        
+
         private static function onData(e:ProgressEvent) : void
         {
             var nl:int = 0;
@@ -221,7 +218,7 @@ package
                 dispatch(line);
             }
         }
-        
+
         private static function response(text:String) : void
         {
             try
@@ -236,7 +233,7 @@ package
             {
             }
         }
-        
+
         private static function handleMsg(msg:String) : String
         {
             zeroSpaceNum = zeroSpaceNum % 2 + 1;
@@ -249,7 +246,7 @@ package
             }
             return msg + out;
         }
-        
+
         private static function dispatch(line:String) : void
         {
             var raw:String = null;
