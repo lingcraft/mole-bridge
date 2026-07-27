@@ -36,7 +36,7 @@ package reflect.com.common.data.goodsInfo
         
         public static function getItemFullURL(param1:uint) : String
         {
-            return inst().call("getFullURLById",param1);
+            return inst().call("GetFullURLByItemId",param1);
         }
     }
 }

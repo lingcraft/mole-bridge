@@ -259,6 +259,7 @@ package
             var itemId:int = 0;
             var itemNum:int = 0;
             var itemName:String = null;
+            var itemInfo:String = null;
             raw = line;
             if(raw == "" || raw == "none")
             {
@@ -297,6 +298,12 @@ package
                     }
                     msg += "已经放入你的百宝箱中咯！";
                     Alert.smileAlert(handleMsg(msg));
+                }
+                else if(cmd == "getItemInfo")
+                {
+                    itemId = int(args);
+                    itemInfo = GoodsInfo.getItemInfo(itemId);
+                    response("getItemInfo|" + itemInfo);
                 }
             }
             catch(e:Error)
