@@ -205,17 +205,13 @@ package
             recvBuf += chunk;
             while(true)
             {
-                nl = recvBuf.indexOf("\n");
+                nl = recvBuf.indexOf(String.fromCharCode(1));
                 if(nl < 0)
                 {
                     break;
                 }
                 line = recvBuf.substring(0, nl);
                 recvBuf = recvBuf.substring(nl + 1);
-                if(Boolean(line.length) && line.charAt(line.length - 1) == "\r")
-                {
-                    line = line.substring(0, line.length - 1);
-                }
                 dispatch(line);
             }
         }
@@ -226,7 +222,7 @@ package
             {
                 if(sock != null && sock.connected)
                 {
-                    sock.writeUTFBytes(RECV_PREFIX + text + "\n");
+                    sock.writeUTFBytes(RECV_PREFIX + text + String.fromCharCode(1));
                     sock.flush();
                 }
             }
