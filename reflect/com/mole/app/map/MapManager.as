@@ -19,9 +19,9 @@ package reflect.com.mole.app.map
             return _inst;
         }
         
-        public static function enterMap(param1:uint, param2:int = 0, param3:Boolean = true, param4:Boolean = true) : Boolean
+        public static function enterMap(mapId:uint, mapType:uint = 0, isJump:Boolean = true, isTaskJump:Boolean = true) : Boolean
         {
-            return inst().call("enterMap",param1,param2,param3,param4);
+            return inst().call("enterMap",mapId,mapType,isJump,isTaskJump);
         }
     }
 }

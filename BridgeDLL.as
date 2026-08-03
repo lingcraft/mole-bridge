@@ -13,6 +13,7 @@ package
     import reflect.com.common.Alert.Alert;
     import reflect.com.common.data.goodsInfo.GoodsInfo;
     import reflect.com.mole.app.map.MapManager;
+    import reflect.com.logic.switchMapLogic.switchMapLogic;
 
     public class BridgeDLL extends Sprite
     {
@@ -253,6 +254,7 @@ package
             var cmd:String = null;
             var args:String = null;
             var mapId:int = 0;
+            var mapType:int = 0;
             var data:Array = null;
             var msg:String = null;
             var i:int = 0;
@@ -280,8 +282,17 @@ package
                 }
                 else if(cmd == "enterMap")
                 {
-                    mapId = int(args);
-                    MapManager.enterMap(mapId);
+                    data = args.split(",");
+                    mapId = int(data[0]);
+                    mapType = int(data[1]);
+                    MapManager.enterMap(mapId, mapType);
+                }
+                else if(cmd == "switchMap")
+                {
+                    data = args.split(",");
+                    mapId = int(data[0]);
+                    mapType = int(data[1]);
+                    switchMapLogic.switchMap(mapId, mapType);
                 }
                 else if(cmd == "alertReward")
                 {

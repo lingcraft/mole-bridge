@@ -19,24 +19,24 @@ package reflect.com.common.Alert
             return _inst;
         }
         
-        public static function smileAlert(param1:String, param2:String = "iknow") : void
+        public static function smileAlert(msg:String, buttonType:String = "iknow") : void
         {
-            inst().call("smileAlart",param1,null,param2);
+            inst().call("smileAlart",msg,null,buttonType);
         }
         
-        public static function angryAlert(param1:String, param2:String = "iknow") : void
+        public static function angryAlert(msg:String, buttonType:String = "iknow") : void
         {
-            inst().call("angryAlart",param1,null,param2);
+            inst().call("angryAlart",msg,null,buttonType);
         }
         
-        public static function imagesAlert(param1:String, param2:String, param3:String = "iknow") : void
+        public static function imagesAlert(msg:String, path:String, buttonType:String = "iknow") : void
         {
-            inst().call("imagesAlert",param1,param2,null,param3);
+            inst().call("imagesAlert",msg,path,null,buttonType);
         }
         
-        public static function itemIconAlert(param1:uint, param2:String = "", param3:String = "iknow") : void
+        public static function itemIconAlert(itemID:uint, msg:String = "", buttonType:String = "iknow") : void
         {
-            inst().call("getIconByID_Alart",param1,param2,null,param3);
+            inst().call("getIconByID_Alart",itemID,msg,null,buttonType);
         }
     }
 }

@@ -19,24 +19,24 @@ package reflect.com.common.data.goodsInfo
             return _inst;
         }
         
-        private static function getItem(param1:uint) : Object
+        private static function getItem(itemId:uint) : Object
         {
-            return inst().call("getInfoById",param1);
+            return inst().call("getInfoById",itemId);
         }
         
-        public static function getItemInfo(param1:uint) : String
+        public static function getItemInfo(itemId:uint) : String
         {
-            return JSON.stringify(getItem(param1));
+            return JSON.stringify(getItem(itemId));
         }
         
-        public static function getItemName(param1:uint) : String
+        public static function getItemName(itemId:uint) : String
         {
-            return getItem(param1)["name"];
+            return getItem(itemId)["name"];
         }
         
-        public static function getItemFullURL(param1:uint) : String
+        public static function getItemFullURL(itemId:uint) : String
         {
-            return inst().call("GetFullURLByItemId",param1);
+            return inst().call("GetFullURLByItemId",itemId);
         }
     }
 }
