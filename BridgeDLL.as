@@ -258,6 +258,8 @@ package
             var itemNum:int = 0;
             var itemName:String = null;
             var itemInfo:String = null;
+            var prefix:String = null;
+            var suffix:String = null;
             raw = line;
             if(raw == "" || raw == "none")
             {
@@ -292,8 +294,11 @@ package
                 }
                 else if(cmd == "alertReward")
                 {
-                    data = args.split(",");
-                    msg = "恭喜你获得";
+                    data = args.split("|");
+                    prefix = data[0] ? data[0] : "恭喜你获得";
+                    suffix = data[1] ? data[1] : "已经放入你的百宝箱中咯！";
+                    data = data[2].split(",");
+                    msg = prefix;
                     i = 0;
                     while(i + 1 < data.length)
                     {
@@ -303,7 +308,7 @@ package
                         msg += itemNum + "个" + itemName + "，";
                         i += 2;
                     }
-                    msg += "已经放入你的百宝箱中咯！";
+                    msg += suffix;
                     Alert.smileAlert(handleMsg(msg));
                 }
                 else if(cmd == "getItemInfo")
